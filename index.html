@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beit Hob Mantras</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Etext%7Bfill:%239A7426%7D%40media %28prefers-color-scheme:dark%29%7Btext%7Bfill:%23E6D2A4%7D%7D%3C/style%3E%3Ctext x='32' y='52' font-size='58' text-anchor='middle' font-family='Nirmala UI,Mangal,Noto Sans Devanagari,sans-serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Who sings what — Beit Hob Kirtan">
+<style>
+  :root{
+    --bg:#1B1A35; --card:#2C2B4B; --lav:#4B4970; --gold:#E6D2A4;
+    --text:#F4F1EA; --muted:#B9B5CF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(circle at 50% -10%,#3a3866 0%,var(--bg) 55%);background-attachment:fixed;
+       color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+  header{text-align:center;padding:42px 20px 18px}
+  .om{font-size:34px;color:var(--gold);opacity:.9}
+  h1{margin:6px 0 4px;font-weight:normal;letter-spacing:2px;color:var(--gold);font-size:30px}
+  header p{margin:0;color:var(--muted);font-size:15px;font-family:system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:10px 16px 50px}
+  .card{background:var(--card);border:1px solid rgba(230,210,164,.18);border-radius:16px;
+        padding:16px 18px;margin:14px 0;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .top{display:flex;gap:14px;align-items:flex-start}
+  .num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--lav);color:var(--gold);
+       display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:14px}
+  .info{flex:1;min-width:0}
+  .who{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+  .who.ar{text-transform:none;letter-spacing:0;font-size:15px}
+  .title{font-size:19px;margin:2px 0 0}
+  .note{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:3px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-left:46px}
+  .btn{font-family:system-ui,sans-serif;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;
+       text-decoration:none;border:1px solid var(--gold);display:inline-flex;align-items:center;gap:7px}
+  .yt{background:var(--gold);color:#1B1A35}
+  .ly{background:transparent;color:var(--gold)}
+  .ly[disabled]{opacity:.45;cursor:default}
+  .lyrics{display:none;margin:14px 0 2px 46px;padding:14px 16px;border-left:2px solid var(--gold);
+          background:rgba(75,73,112,.35);border-radius:0 10px 10px 0;white-space:pre-line;font-size:16px}
+  .lyrics.open{display:block}
+  .lyrics .sa{font-size:15px;color:var(--gold);font-family:system-ui,sans-serif;letter-spacing:.5px}
+  .lyrics .mean{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:10px}
+  footer{text-align:center;color:var(--muted);font-family:system-ui,sans-serif;font-size:12px;padding:0 20px 90px}
+  @media (max-width:420px){.btns,.lyrics{margin-left:0;padding-left:0}.lyrics{padding-left:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="om">ॐ</div>
+  <h1>Beit Hob Mantras</h1>
+  <p>Who sings what · tap a button to listen or see the words</p>
+</header>
+<main id="list"></main>
+<footer>With love · Beit Hob<br>by Jad</footer>
+
+<script>
+const M = [
+  {who:"الحبيب - شيفاز", ar:true, title:"Maha Mrityunjaya Mantra", yt:"https://youtu.be/mO8PgsKWESo",
+   lyrics:'<div class="sa">Shivas:</div>Mrityunajaya rudraya neelakanthaya shambhave\nAmriteshaya sarvaya mahadevaya de namaha (× 2)\n\n<div class="sa">Shaktis:</div>OM - OM\nOM - OM (× 2)\n\n<div class="sa">Both:</div>OM namah shivaya (× 4)'},
+  {who:"Hani", title:"Ra Ma Da Sa", yt:"https://youtu.be/OTtSMxVrNnM",
+   lyrics:'Ra Ma Da Sa\nSa Say So Hung<div class="mean">Ra = sun · Ma = moon · Da = earth · Sa = infinity · Sa Say So Hung = "I am one with all that is"</div>'},
+  {who:"Youssef & Zahia", title:"Jaya Bhagavan", yt:"https://music.youtube.com/watch?v=DLJlOMU3e70"},
+  {who:"Amani & Jad", title:"Om Namo Bhagavate Vasudevaya", yt:"https://youtu.be/F5IYivXwpyQ",
+   lyrics:'Om Namo Bhagavate Vasudevaya<div class="mean">"I bow to the Divine, present in all beings."</div>'},
+  {who:"Zahia & everyone", title:"Namo Tassa (Salutation to the Buddha)", yt:"https://music.youtube.com/watch?v=QbJ3W6Zg0oY",
+   lyrics:'Namo tassa bhagavato arahato samma sambuddhassa (× 3)\n\nSalutations to Shams\n\nHomage to the blissful one, the worthy one, the fully enlightened one (× 3)\n\nSadhu · Sadhu · Sadhu'},
+  {who:"Ghenwa", title:"Mitanni Shiva Chant", yt:"https://youtu.be/BGcuLix3nXQ",
+   lyrics:'Shiva Shambo Mahadeva\n\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\nNama shivayom (all of us)\nNama shivaya\nHara hara bole\nNama shivaya\n\nShiva shiva shankara\n\nNama shivaya\nHara hara bole\nNama shivaya\n\nShambo shankara\nNama shivaya\nHara hara bole\nNama shivaya\n\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\nShiva shiva shiva shambo\nShiva shiva shiva shambo\n\nMahadeva shambo\nMahadeva shambo\nMahadeva shambo\nMahadeva shambo\n\nShiva shiva shiva'},
+  {who:"Zahia & everyone", title:"Om Kali Mahakali", yt:"https://music.youtube.com/watch?v=Ui8gwV6F2q0",
+   lyrics:'Om Kāli Mahākāli Kālikā Parameśvarī\nDurgē Trinētrē Bhīmarūpē Namo Namaḥ\nMām Rakṣasva, Mām Pālaya\nMama Hṛdayam Viśuddham Kuru\nSarvabhītaḥ Nāśaya Tvaṁ\nSarvamōhaṁ Chindhi Chindhi\n\nTvaṁ Dīpaḥ Andhakārē\nTvaṁ Prema-Svarūpiṇī\nTvaṁ Mārgaṁ Darśaya\nTvaṁ Mām Naya, Naya\nMātaḥ Jaya Kāli, Jaya Mahākāli\nNaya Mām Kāli — Naya Mām Sva-Prakāśē'},
+  {who:"Carla", title:"Sat Siri Akal (Sadhana)", yt:"https://youtu.be/Yt9Oe2osvUg",
+   lyrics:'Sat siri siri akaal\nSiri akaal mahaa akaal\nMahaa akaal, sat naam\nAkaal muuret, wahe guru'},
+  {who:"Lynn", title:"Gurudev Song", yt:"https://youtu.be/1rxes3JO0hg"},
+  {who:"Lynn, Elsa & Aya", title:"Krishna Krishna", note:"+ Gopala Krishna", yt:"https://youtu.be/z04DNCVoWkQ",
+   lyrics:'Krishna Krishna\nGovinda Gopala\nHari Om\nNamo Narayana\nHari Om'},
+  {who:"Nadia", title:"Krishna song", note:"Video link to come"},
+  {who:"Elsa & Ghenwa", title:"He Govinda, He Gopala", yt:"https://youtu.be/owymT43XxIE"},
+  {who:"Youssef & Ilia", title:"A Song for Gurudev (Om Shiva Shambhu)", yt:"https://music.youtube.com/watch?v=g1gXh6gidis"},
+  {who:"Everyone", title:"Sho Sai Myo Kichijo Dharani", note:"Japanese Zen chant", yt:"https://www.youtube.com/watch?v=NeFs5UACcl8",
+   lyrics:'No mo san man da moto nan\nO ha ra chi koto sha sono nan\nTo ji to en gya gya gya ki gya ki un nun\nShi fu ra shi fu ra ha ra shi fu ra ha ra shi fu ra\nChi shu sa chi shu sa chi shu ri chi shu ri\nSo wa ja so wa ja sen chi gya shi ri ei so mo ko'}
+];
+
+const list = document.getElementById('list');
+M.forEach((m,i)=>{
+  const c = document.createElement('section'); c.className='card';
+  c.innerHTML = `
+    <div class="top">
+      <div class="num">${i+1}</div>
+      <div class="info">
+        <div class="who${m.ar?' ar':''}" ${m.ar?'dir="rtl" style="text-align:left"':''}>${m.who}</div>
+        <div class="title">${m.title}</div>
+        ${m.note?`<div class="note">${m.note}</div>`:''}
+      </div>
+    </div>
+    <div class="btns">
+      ${m.yt?`<a class="btn yt" href="${m.yt}" target="_blank" rel="noopener">▶ YouTube</a>`:''}
+      ${m.lyrics?`<button class="btn ly" type="button">Show lyrics</button>`
+                :`<button class="btn ly" type="button" disabled>Lyrics in the video</button>`}
+    </div>
+    ${m.lyrics?`<div class="lyrics">${m.lyrics}</div>`:''}`;
+  const b = c.querySelector('button.ly:not([disabled])');
+  if(b){const l=c.querySelector('.lyrics');
+    b.onclick=()=>{const o=l.classList.toggle('open');b.textContent=o?'Hide lyrics':'Show lyrics';};}
+  list.appendChild(c);
+});
+</script>
+</body>
+</html>
