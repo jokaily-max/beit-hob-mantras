@@ -72,8 +72,9 @@ const M = [
    lyrics:'Sat siri siri akaal\nSiri akaal mahaa akaal\nMahaa akaal, sat naam\nAkaal muuret, wahe guru'},
   {who:"Lynn", title:"Gurudev Song", yt:"https://youtu.be/1rxes3JO0hg",
    lyrics:'Shiva Nataraj Hara Hara Mahadev\nGurudev Gurudev Gurudev'},
-  {who:"Lynn, Elsa & Aya", title:"Krishna Krishna", note:"+ Gopala Krishna", yt:"https://youtu.be/z04DNCVoWkQ",
-   lyrics:'Krishna Krishna\nGovinda Gopala\nHari Om\nNamo Narayana\nHari Om'},
+  {who:"Lynn, Elsa & Aya", title:"Krishna Krishna", note:"+ Krishna Govinda", yt:"https://youtu.be/z04DNCVoWkQ", ytName:"Krishna Krishna",
+   yt2:"https://youtu.be/_Tj3VLQ0jKQ?t=186", yt2Name:"Krishna Govinda",
+   lyrics:'Krishna Krishna\nGovinda Gopala\nHari Om\nNamo Narayana\nHari Om\n\n<span class="sa">Then:</span>\nKrishna govinda govinda gopāla nanda lā\ngovinda govinda gopāla nanda lā (× 2)\n\nGopāla nanda lā\nGopāla nanda lā (× 2)'},
   {who:"Nadia", title:"Krishna song", note:"Video link to come"},
   {who:"Elsa & Ghenwa", title:"He Govinda, He Gopala", yt:"https://youtu.be/owymT43XxIE"},
   {who:"Youssef & Ilia", title:"A Song for Gurudev (Om Shiva Shambhu)", yt:"https://music.youtube.com/watch?v=g1gXh6gidis"},
@@ -98,7 +99,8 @@ M.forEach((m,i)=>{
       </div>
     </div>
     <div class="btns">
-      ${m.yt?`<a class="btn yt" href="${m.yt}" target="_blank" rel="noopener">▶ YouTube</a>`:''}
+      ${m.yt?`<a class="btn yt" href="${m.yt}" target="_blank" rel="noopener">▶ ${m.ytName||'YouTube'}</a>`:''}
+      ${m.yt2?`<a class="btn yt" href="${m.yt2}" target="_blank" rel="noopener">▶ ${m.yt2Name}</a>`:''}
       ${m.lyrics?`<button class="btn ly" type="button">Show lyrics</button>`
                 :`<button class="btn ly" type="button" disabled>Lyrics in the video</button>`}
     </div>
