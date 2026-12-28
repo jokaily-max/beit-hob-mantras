@@ -42,7 +42,7 @@
   .btn{font-family:system-ui,sans-serif;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;
        text-decoration:none;border:1px solid var(--gold);display:inline-flex;align-items:center;gap:7px}
   .yt{background:var(--gold);color:#1B1A35}
-  .ly,.ch{background:transparent;color:var(--gold)}
+  .ly,.ch,.me{background:transparent;color:var(--gold)}
   .nolyr{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);align-self:center}
   .btns:not(:has(*)){display:none}
   .lyrics{display:none;margin:14px 0 2px 46px;padding:14px 16px;border-left:2px solid var(--gold);
@@ -50,7 +50,10 @@
   .lyrics.open{display:block}
   .lyrics .sa{font-size:15px;color:var(--gold);font-family:system-ui,sans-serif;letter-spacing:.5px}
   .lyrics .mean{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:10px}
-  .chords{white-space:normal}
+  .lyrics .ln{padding-left:16px;text-indent:-16px;margin-bottom:8px}
+  .chords,.meaning{white-space:normal}
+  .meaning p{margin:10px 0 0;font-size:15px}
+  .meaning b{display:block;font-weight:normal;color:var(--gold)}
   .chords .gap{margin-top:16px}
   .chords .row{margin-top:9px}
   .chords b{display:block;font-family:system-ui,sans-serif;font-size:18px;letter-spacing:.5px}
@@ -122,12 +125,15 @@ const M = [
   {who:"Zahia", title:"Om Gan Ganapataye Namaha", chords:`<div class="sa">Capo 2</div><div class="row"><b>Am &nbsp;C</b><span>First line of each pair</span></div><div class="row"><b>G &nbsp;F</b><span>Second line of each pair</span></div><div class="mean">To be tested · From another version, may differ from the video</div>`, note:"Sharanam Ganesha", yt:"https://youtu.be/f4WTGv9qpqg",
    lyrics:'Om gan ganapataye namaha (× 2)\nJaya Ganesha (× 2)\n\nSharanam Ganesha (× 6)\nOm gan ganapataye namaha (× 2)<div class="mean">Salutations to Ganesha · Long live Ganesha · I take refuge in Ganesha</div>'},
   {who:"المبتسم بالله", ar:true, also:"al mubtasim almubtasim billah", title:"Om Mani Padme Hum", chords:`<div class="sa">Capo 2</div><div class="row"><b>Am &nbsp;Bm &nbsp;Em &nbsp;C &nbsp;Am &nbsp;D &nbsp;Em</b><span>First round</span></div><div class="row"><b>Am &nbsp;G &nbsp;C &nbsp;Am &nbsp;D &nbsp;Em</b><span>Second round</span></div><div class="mean">To be tested · From another version, may differ from the video</div>`, note:"Buddhist mantra of compassion", yt:"https://youtu.be/m59iALoH-fY",
-   lyrics:'Om mani padme hum<div class="mean">"Praise to the jewel in the lotus." Mani (jewel) = love and compassion · Padme (lotus) = wisdom</div>'}
+   lyrics:'Om mani padme hum<div class="mean">"Praise to the jewel in the lotus." Mani (jewel) = love and compassion · Padme (lotus) = wisdom</div>'},
+  {who:"Guilaine", also:"navgraha gilen guilen gilaine guylaine", title:"Navagraha Beej Mantra", note:"Mantra of the nine planets", yt:"https://youtu.be/D82WQxlkacU",
+   lyrics:'<div class="ln">Om Hraam Hreem Hraum Sah Suryaya Namah</div><div class="ln">Om Shraam Shreem Shraum Sah Chandramase Namah</div><div class="ln">Om Kraam Kreem Kraum Sah Bhaumaya Namah</div><div class="ln">Om Braam Breem Braum Sah Budhaya Namah</div><div class="ln">Om Graam Greem Graum Sah Gurave Namah</div><div class="ln">Om Draam Dreem Draum Sah Shukraya Namah</div><div class="ln">Om Praam Preem Praum Sah Shanaishcharaya Namah</div><div class="ln">Om Bhraum Rahave Namah</div><div class="ln">Om Kemo Ketave Namah</div>',
+   meaning:`<div class="sa">Inner Meaning of the Mantra</div><p>Each planet represents a core psychological and spiritual dimension of human life:</p><p><b>Surya (Sun)</b> Soul and Vitality. Represents ego-transcendence, inner radiance (tejas), leadership, and physical vigor.</p><p><b>Chandra (Moon)</b> Mind and Emotion. Governs emotional stability, intuition, nurturing energy, and relief from anxiety.</p><p><b>Mangala (Mars)</b> Willpower and Courage. Channels raw aggression into disciplined drive, protection, and constructive action.</p><p><b>Budha (Mercury)</b> Intellect and Speech. Refines analytical clarity, truthful communication, and adaptability.</p><p><b>Brihaspati (Jupiter)</b> Wisdom and Dharma. Awakens higher philosophical insight, ethical living, and spiritual expansion.</p><p><b>Shukra (Venus)</b> Devotion and Harmony. Elevates sensory desire into artistic refinement, balanced relationships, and grace.</p><p><b>Shani (Saturn)</b> Karma and Endurance. Teaches humility, detachment, patience, and accountability through life’s delays.</p><p><b>Rahu (North Node)</b> Worldly Desire and Illusion. Helps cut through obsession, confusion, and sudden upheaval to find clarity.</p><p><b>Ketu (South Node)</b> Liberation and Detachment. Dissolves material attachments to foster deep intuition and spiritual freedom.</p>`}
 ];
 
 const list = document.getElementById('list');
 const cards = [];
-const AR = {Hani:'هاني',Youssef:'يوسف',Zahia:'زهية',Amani:'أماني',Jad:'جاد',Ghenwa:'غنوة',Elsa:'إلسا',Carla:'كارلا',Lynn:'لين',Aya:'آية',Nadia:'نادية',Ilia:'إيليا'};
+const AR = {Hani:'هاني',Youssef:'يوسف',Zahia:'زهية',Amani:'أماني',Jad:'جاد',Ghenwa:'غنوة',Elsa:'إلسا',Carla:'كارلا',Lynn:'لين',Aya:'آية',Nadia:'نادية',Ilia:'إيليا',Guilaine:'غيلين'};
 // Sound-alike spelling, used only when the normal search finds nothing (ghinwa = ghenwa, yusef = youssef, siva = shiva)
 const sound = s => norm(s).replace(/c(?=[eiy])/g,'s').replace(/ou|oo/g,'u').replace(/ee|ei|ey|ie/g,'i').replace(/([bdgjkpt])h/g,'$1').replace(/sh/g,'s').replace(/ph/g,'f')
   .replace(/[eyj]/g,'i').replace(/o/g,'u').replace(/[vw]/g,'u').replace(/c|q/g,'k').replace(/z/g,'s').replace(/(\p{L})\1+/gu,'$1');
@@ -150,9 +156,11 @@ M.forEach((m,i)=>{
       ${m.yt2?`<a class="btn yt" href="${m.yt2}" target="_blank" rel="noopener">▶ ${m.yt2Name}</a>`:''}
       ${m.lyrics?`<button class="btn ly" type="button">Show lyrics</button>`
                 :m.yt?`<span class="nolyr">Lyrics in the video</span>`:''}
+      ${m.meaning?`<button class="btn me" type="button">Meaning</button>`:''}
       ${m.chords?`<button class="btn ch" type="button">Chords</button>`:''}
     </div>
     ${m.lyrics?`<div class="lyrics words">${m.lyrics}</div>`:''}
+    ${m.meaning?`<div class="lyrics meaning">${m.meaning}</div>`:''}
     ${m.chords?`<div class="lyrics chords">${m.chords}</div>`:''}`;
   const b = c.querySelector('button.ly');
   if(b){const l=c.querySelector('.words');
@@ -160,8 +168,11 @@ M.forEach((m,i)=>{
   const h = c.querySelector('button.ch');
   if(h){const p=c.querySelector('.chords');
     h.onclick=()=>{h.textContent=p.classList.toggle('open')?'Hide chords':'Chords';};}
+  const e = c.querySelector('button.me');
+  if(e){const p=c.querySelector('.meaning');
+    e.onclick=()=>{e.textContent=p.classList.toggle('open')?'Hide meaning':'Meaning';};}
   list.appendChild(c);
-  const words = (m.lyrics||'').replace(/<div class="mean">/g,'\n').replace(/<\/div>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+  const words = ((m.lyrics||'')+(m.meaning?'\n'+m.meaning.replace(/<\/p>/g,'\n'):'')).replace(/<div class="mean">/g,'\n').replace(/<\/div>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
   cards.push({c, head:norm(m.who+' '+m.title+' '+(m.yt&&m.note||'')+' '+(m.also||'')+' '+Object.keys(AR).filter(n=>m.who.includes(n)).map(n=>AR[n]).join(' ')), all:norm(words.replace(/\n/g,' ')), lines:words.split('\n').filter(x=>x.trim())});
 });
 
