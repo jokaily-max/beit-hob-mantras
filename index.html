@@ -42,7 +42,7 @@
   .btn{font-family:system-ui,sans-serif;font-size:14px;border-radius:999px;padding:8px 16px;cursor:pointer;
        text-decoration:none;border:1px solid var(--gold);display:inline-flex;align-items:center;gap:7px}
   .yt{background:var(--gold);color:#1B1A35}
-  .ly{background:transparent;color:var(--gold)}
+  .ly,.ch{background:transparent;color:var(--gold)}
   .nolyr{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);align-self:center}
   .btns:not(:has(*)){display:none}
   .lyrics{display:none;margin:14px 0 2px 46px;padding:14px 16px;border-left:2px solid var(--gold);
@@ -50,6 +50,11 @@
   .lyrics.open{display:block}
   .lyrics .sa{font-size:15px;color:var(--gold);font-family:system-ui,sans-serif;letter-spacing:.5px}
   .lyrics .mean{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:10px}
+  .chords{white-space:normal}
+  .chords .gap{margin-top:16px}
+  .chords .row{margin-top:9px}
+  .chords b{display:block;font-family:system-ui,sans-serif;font-size:18px;letter-spacing:.5px}
+  .chords span{font-size:14px;color:var(--muted)}
   .find{position:sticky;top:0;z-index:5;padding:10px 16px 16px;background:linear-gradient(var(--bg) 78%,transparent)}
   .find:not(.stuck){background:none}
   .find div{position:relative;max-width:608px;margin:0 auto}
@@ -87,11 +92,11 @@
 const M = [
   {who:"الحبيب - شيفاز", ar:true, also:"al habib alhabib shivas", title:"Maha Mrityunjaya Mantra", yt:"https://youtu.be/mO8PgsKWESo",
    lyrics:'<div class="sa">Shivas:</div>Mrityunajaya rudraya neelakanthaya shambhave\nAmriteshaya sarvaya mahadevaya de namaha (× 2)\n\n<div class="sa">Shaktis:</div>OM - OM\nOM - OM (× 2)\n\n<div class="sa">Both:</div>OM namah shivaya (× 4)'},
-  {who:"Hani", title:"Ra Ma Da Sa", yt:"https://youtu.be/OTtSMxVrNnM",
+  {who:"Hani", title:"Ra Ma Da Sa", chords:`<div class="sa">No capo</div><div class="row"><b>C &nbsp;G &nbsp;C &nbsp;F &nbsp;C</b><span>Ra Ma Da Sa</span></div><div class="row"><b>F &nbsp;Am &nbsp;C &nbsp;G &nbsp;F</b><span>Sa Say So Hung</span></div><div class="mean">To be tested · From Snatam Kaur's version, may differ from the video</div>`, yt:"https://youtu.be/OTtSMxVrNnM",
    lyrics:'Ra Ma Da Sa\nSa Say So Hung<div class="mean">Ra = sun · Ma = moon · Da = earth · Sa = infinity · Sa Say So Hung = "I am one with all that is"</div>'},
-  {who:"Youssef & Zahia", title:"Jaya Bhagavan", yt:"https://youtu.be/DLJlOMU3e70",
+  {who:"Youssef & Zahia", title:"Jaya Bhagavan", chords:`<div class="sa">No capo</div><div class="row"><b>Am &nbsp;F &nbsp;C &nbsp;G</b><span>Each Jaya bhagavan line</span></div><div class="row"><b>Am &nbsp;F &nbsp;C &nbsp;G</b><span>Om Namo part</span></div><div class="mean">To be tested</div>`, yt:"https://youtu.be/DLJlOMU3e70",
    lyrics:'Jaya bhagavan shivaya\nJaya bhagavan sri shamsi ji\nJaya bhagavan shivaya\nJaya bhagavaaaan\n\nOm Namo Shivaya\nGurudeeev Namo\n\nOm Namo\n(Om namoo) Shivayaa\nGurudeev\nNamoo\n(× 2)'},
-  {who:"Amani & Jad", title:"Om Namo Bhagavate Vasudevaya", yt:"https://youtu.be/F5IYivXwpyQ",
+  {who:"Amani & Jad", title:"Om Namo Bhagavate Vasudevaya", chords:`<div class="sa">Capo 3</div><div class="row"><b>Am</b><span>Om Namo</span></div><div class="row"><b>G</b><span>Bhagavate</span></div><div class="row"><b>C &nbsp;G &nbsp;Am</b><span>Vasudevaya</span></div><div class="mean">To be tested · From Krishna Das's version, may differ from the video</div>`, yt:"https://youtu.be/F5IYivXwpyQ",
    lyrics:'Om Namo Bhagavate Vasudevaya<div class="mean">"I bow to the Divine, present in all beings."</div>'},
   {who:"Zahia", title:"Namo Tassa (Salutation to the Buddha)", yt:"https://youtu.be/QbJ3W6Zg0oY",
    lyrics:'Namo tassa bhagavato arahato samma sambuddhassa (× 3)\n\nSalutations to Shams\n\nHomage to the blissful one, the worthy one, the fully enlightened one (× 3)\n\nSadhu · Sadhu · Sadhu'},
@@ -99,24 +104,24 @@ const M = [
    lyrics:'<span class="sa">(Ghenwa)</span> Shiva Shambo Mahaaaaadevà\n\nMmmmm\n\nNama Shivayom\nNama shivaya\nHara hara boleeee\nNama shivaya\n\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\n<span class="sa">(All)</span> Shiva shiva shankara\n\nNama shivaya\nHara hara bole\nNama shivaya\n\nShambo shankara\nNama shivaya\nHara hara bole\nNama shivaya\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\nShiva, shiva, shiva shambo\nShiva, shiva, shiva, shambo\n\nMahadeva shambo ahaa\nMahadeva shambo aha\nMahadeva shamboooooo\nMahaaaaveva shambo.\n\nShiva shiva shiva (wispering)\n\n<span class="sa">Second:</span>\n\nNama Shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\nNama shivayooooom\nNama shivayaaaaa\nHara hara booleeeee\nNama shivaya\n\nShiva shiva shankara\n\nNama shivaya\nHara hara bole\nNama shivaya\n\nShambo shankara\nNama shivaya\nHara hara bole\nNama shivaya\n\n🆙 <span class="sa">acapella ( ghenwa &amp; elsa )</span>\nNama shivayom\nNama shivaya\n🆙 🆙 Hara hara bole\nNNama SHivaya\n\n<span class="sa">(All)</span> Shiva shiva shiva shambo\nShiva shiva shiva shambo\n\nMahadeva shambo oho\nMahadeva shambo oho\nMahadeva shambooooooo\nMahadeva SHambo\n\n(3:13)Nanananannanananananannananana\n\n<span class="sa">Third:</span>\n\nNama Shivayom\nNama shivayom\nHara, hara bole\nNama shi⬆️vaaaya\n\nNama shivayoooom\nNama shivaya\nHara,hara bole\nNammma shivaya\n\nShiva shiva shankara\nNama shivaya\nHara, hara bole\nNama shivaya\n\n<span class="sa">(Ghenwa &amp; elsa )</span> 🆙\nShambo shankara\nNama shivaya\nHara hara bole\nNama SHhivayaaaaa\n\n<span class="sa">(All)</span> Nama shivayom\nNama shivaya\nHara hara bole\n🛑🆙 Nama shivaya\n\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya\n\nNama shivayom\nNama shivaya\nHara hara bole\nNama shivaya'},
   {who:"Zahia", title:"Om Kali Mahakali", yt:"https://youtu.be/Ui8gwV6F2q0",
    lyrics:'Om Kāli Mahākāli Kālikā Parameśvarī\nDurgē Trinētrē Bhīmarūpē Namo Namaḥ\nMām Rakṣasva, Mām Pālaya\nMama Hṛdayam Viśuddham Kuru\nSarvabhītaḥ Nāśaya Tvaṁ\nSarvamōhaṁ Chindhi Chindhi\n\nTvaṁ Dīpaḥ Andhakārē\nTvaṁ Prema-Svarūpiṇī\nTvaṁ Mārgaṁ Darśaya\nTvaṁ Mām Naya, Naya\nMātaḥ Jaya Kāli, Jaya Mahākāli\nNaya Mām Kāli — Naya Mām Sva-Prakāśē'},
-  {who:"Carla", title:"Sat Siri Akal (Sadhana)", yt:"https://youtu.be/Yt9Oe2osvUg",
+  {who:"Carla", title:"Sat Siri Akal (Sadhana)", chords:`<div class="sa">Capo 2</div><div class="row"><b>G</b><span>Sat siri siri akaal</span></div><div class="row"><b>C &nbsp;G</b><span>Siri akaal mahaa akaal</span></div><div class="row"><b>Em &nbsp;Bm</b><span>Mahaa akaal, sat naam</span></div><div class="row"><b>C &nbsp;D &nbsp;G</b><span>Akaal muuret, wahe guru</span></div><div class="mean">To be tested</div>`, yt:"https://youtu.be/Yt9Oe2osvUg",
    lyrics:'Sat siri siri akaal\nSiri akaal mahaa akaal\nMahaa akaal, sat naam\nAkaal muuret, wahe guru'},
   {who:"Lynn", title:"Gurudev Song", yt:"https://youtu.be/1rxes3JO0hg",
    lyrics:'Shiva Nataraj Hara Hara Mahadev\nGurudev Gurudev Gurudev'},
-  {who:"Lynn, Elsa & Aya", title:"Krishna Krishna", note:"+ Krishna Govinda", yt:"https://youtu.be/z04DNCVoWkQ", ytName:"Krishna Krishna",
+  {who:"Lynn, Elsa & Aya", title:"Krishna Krishna", chords:`<div class="sa">Krishna Krishna · Capo 2</div><div class="row"><b>Em &nbsp;D</b><span>Krishna Krishna</span></div><div class="row"><b>Em &nbsp;D &nbsp;C &nbsp;D</b><span>Govinda Gopala Hari Om, Namo Narayana Hari Om</span></div><div class="sa gap">Krishna Govinda · Capo 5</div><div class="row"><b>Am &nbsp;E</b><span>Krishna govinda govinda gopāla</span></div><div class="row"><b>E &nbsp;Am</b><span>govinda govinda gopāla</span></div><div class="row"><b>Am &nbsp;Dm</b><span>Gopāla nanda lā, first line</span></div><div class="row"><b>E &nbsp;Am</b><span>Gopāla nanda lā, second line</span></div><div class="mean">To be tested · To keep the capo on 2 for both parts, play the second part with Em, B and Am instead of Am, E and Dm (it sounds higher)</div>`, note:"+ Krishna Govinda", yt:"https://youtu.be/z04DNCVoWkQ", ytName:"Krishna Krishna",
    yt2:"https://youtu.be/_Tj3VLQ0jKQ?t=186", yt2Name:"Krishna Govinda",
    lyrics:'Krishna Krishna\nGovinda Gopala\nHari Om\nNamo Narayana\nHari Om\n\n<span class="sa">Then:</span>\nKrishna govinda govinda gopāla nanda lā\ngovinda govinda gopāla nanda lā (× 2)\n\nGopāla nanda lā Gopāla nanda lā\nGopāla nanda lā Gopāla nanda lā (× 2)'},
-  {who:"Nadia", title:"Krishna song", note:"Video link to come",
+  {who:"Nadia", title:"Krishna song", chords:`<div class="sa">Capo 2</div><div class="row"><b>Am &nbsp;Em &nbsp;F &nbsp;G</b><span>Hare Krishna, both lines</span></div><div class="row"><b>Am &nbsp;Em &nbsp;F &nbsp;G</b><span>Hare Rama, both lines</span></div><div class="mean">To be tested · Common easy version</div>`, note:"Video link to come",
    lyrics:'Hare Krishna Hare Krishna\nKrishna Krishna Hare Hare\n\nHare Rama Hare Rama\nRama Rama Hare Hare'},
-  {who:"Elsa & Ghenwa", title:"He Govinda, He Gopala", yt:"https://youtu.be/owymT43XxIE",
+  {who:"Elsa & Ghenwa", title:"He Govinda, He Gopala", chords:`<div class="sa">Capo 2</div><div class="row"><b>Am &nbsp;Em &nbsp;Am</b><span>Intro</span></div><div class="row"><b>G &nbsp;Am</b><span>He Govinda, He Gopala</span></div><div class="row"><b>Dm &nbsp;Am</b><span>He Vasudeva, He Nityananda</span></div><div class="row"><b>Dm</b><span>Sri Radhe Radhe Radhe</span></div><div class="row"><b>Am</b><span>Radhe Radhe Radhe Shyam</span></div><div class="mean">To be tested</div>`, yt:"https://youtu.be/owymT43XxIE",
    lyrics:'He Govinda He Gopala\nHe Vasudeva He Nityananda\n\nSri Radhe Radhe Radhe\nRadhe Radhe Radhe Shyam<div class="mean">Govinda, Gopala, Vasudeva, Shyam = names of Krishna · Nityananda = eternal bliss · Radhe = Radha, his beloved</div>'},
   {who:"Youssef & Ilia", title:"A Song for Gurudev (Om Shiva Shambhu)", yt:"https://youtu.be/g1gXh6gidis",
    lyrics:'Om Shiva Shambhu'},
   {who:"Everyone", title:"Japanese Heart Sutra", note:"Japanese Zen chant", yt:"https://www.youtube.com/watch?v=NeFs5UACcl8",
    lyrics:'No Mo Shan Man Da\nMoto Nan Oha Ra Tchi\nKoto Sa sono nan\nto ji to en gya gya\ngya Ki gya Ki Ou noun\nshihu Ra shihu Ra\nHara shihu Ra\nHara shihu Ra\nChisu Sa Chisu Sa\nChi shury Chi shury\nsowa ya sowa ya\nSen chi gya shiri Ey\nsho Mo Ko'},
-  {who:"Zahia", title:"Om Gan Ganapataye Namaha", note:"Sharanam Ganesha", yt:"https://youtu.be/f4WTGv9qpqg",
+  {who:"Zahia", title:"Om Gan Ganapataye Namaha", chords:`<div class="sa">Capo 2</div><div class="row"><b>Am &nbsp;C</b><span>First line of each pair</span></div><div class="row"><b>G &nbsp;F</b><span>Second line of each pair</span></div><div class="mean">To be tested · From another version, may differ from the video</div>`, note:"Sharanam Ganesha", yt:"https://youtu.be/f4WTGv9qpqg",
    lyrics:'Om gan ganapataye namaha (× 2)\nJaya Ganesha (× 2)\n\nSharanam Ganesha (× 6)\nOm gan ganapataye namaha (× 2)<div class="mean">Salutations to Ganesha · Long live Ganesha · I take refuge in Ganesha</div>'},
-  {who:"المبتسم بالله", ar:true, also:"al mubtasim almubtasim billah", title:"Om Mani Padme Hum", note:"Buddhist mantra of compassion", yt:"https://youtu.be/m59iALoH-fY",
+  {who:"المبتسم بالله", ar:true, also:"al mubtasim almubtasim billah", title:"Om Mani Padme Hum", chords:`<div class="sa">Capo 2</div><div class="row"><b>Am &nbsp;Bm &nbsp;Em &nbsp;C &nbsp;Am &nbsp;D &nbsp;Em</b><span>First round</span></div><div class="row"><b>Am &nbsp;G &nbsp;C &nbsp;Am &nbsp;D &nbsp;Em</b><span>Second round</span></div><div class="mean">To be tested · From another version, may differ from the video</div>`, note:"Buddhist mantra of compassion", yt:"https://youtu.be/m59iALoH-fY",
    lyrics:'Om mani padme hum<div class="mean">"Praise to the jewel in the lotus." Mani (jewel) = love and compassion · Padme (lotus) = wisdom</div>'}
 ];
 
@@ -145,11 +150,16 @@ M.forEach((m,i)=>{
       ${m.yt2?`<a class="btn yt" href="${m.yt2}" target="_blank" rel="noopener">▶ ${m.yt2Name}</a>`:''}
       ${m.lyrics?`<button class="btn ly" type="button">Show lyrics</button>`
                 :m.yt?`<span class="nolyr">Lyrics in the video</span>`:''}
+      ${m.chords?`<button class="btn ch" type="button">Chords</button>`:''}
     </div>
-    ${m.lyrics?`<div class="lyrics">${m.lyrics}</div>`:''}`;
+    ${m.chords?`<div class="lyrics chords">${m.chords}</div>`:''}
+    ${m.lyrics?`<div class="lyrics words">${m.lyrics}</div>`:''}`;
   const b = c.querySelector('button.ly');
-  if(b){const l=c.querySelector('.lyrics');
+  if(b){const l=c.querySelector('.words');
     b.onclick=()=>{const o=l.classList.toggle('open');b.textContent=o?'Hide lyrics':'Show lyrics';};}
+  const h = c.querySelector('button.ch');
+  if(h){const p=c.querySelector('.chords');
+    h.onclick=()=>{h.textContent=p.classList.toggle('open')?'Hide chords':'Chords';};}
   list.appendChild(c);
   const words = (m.lyrics||'').replace(/<div class="mean">/g,'\n').replace(/<\/div>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
   cards.push({c, head:norm(m.who+' '+m.title+' '+(m.yt&&m.note||'')+' '+(m.also||'')+' '+Object.keys(AR).filter(n=>m.who.includes(n)).map(n=>AR[n]).join(' ')), all:norm(words.replace(/\n/g,' ')), lines:words.split('\n').filter(x=>x.trim())});
