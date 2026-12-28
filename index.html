@@ -152,8 +152,8 @@ M.forEach((m,i)=>{
                 :m.yt?`<span class="nolyr">Lyrics in the video</span>`:''}
       ${m.chords?`<button class="btn ch" type="button">Chords</button>`:''}
     </div>
-    ${m.chords?`<div class="lyrics chords">${m.chords}</div>`:''}
-    ${m.lyrics?`<div class="lyrics words">${m.lyrics}</div>`:''}`;
+    ${m.lyrics?`<div class="lyrics words">${m.lyrics}</div>`:''}
+    ${m.chords?`<div class="lyrics chords">${m.chords}</div>`:''}`;
   const b = c.querySelector('button.ly');
   if(b){const l=c.querySelector('.words');
     b.onclick=()=>{const o=l.classList.toggle('open');b.textContent=o?'Hide lyrics':'Show lyrics';};}
